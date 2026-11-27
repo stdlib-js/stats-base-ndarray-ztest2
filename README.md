@@ -49,38 +49,32 @@ Here, `μX` and `μY` are the true population means of samples `X` and `Y`, resp
 
 <!-- /.intro -->
 
+<section class="installation">
 
+## Installation
+
+```bash
+npm install @stdlib/stats-base-ndarray-ztest2
+```
+
+Alternatively,
+
+-   To load the package in a website via a `script` tag without installation and bundlers, use the [ES Module][es-module] available on the [`esm`][esm-url] branch (see [README][esm-readme]).
+-   If you are using Deno, visit the [`deno`][deno-url] branch (see [README][deno-readme] for usage intructions).
+-   For use in Observable, or in browser/node environments, use the [Universal Module Definition (UMD)][umd] build available on the [`umd`][umd-url] branch (see [README][umd-readme]).
+
+The [branches.md][branches-url] file summarizes the available branches and displays a diagram illustrating their relationships.
+
+To view installation and usage instructions specific to each branch build, be sure to explicitly navigate to the respective README files on each branch, as linked to above.
+
+</section>
 
 <section class="usage">
 
 ## Usage
 
-To use in Observable,
-
 ```javascript
-ztest2 = require( 'https://cdn.jsdelivr.net/gh/stdlib-js/stats-base-ndarray-ztest2@umd/browser.js' )
-```
-
-To vendor stdlib functionality and avoid installing dependency trees for Node.js, you can use the UMD server build:
-
-```javascript
-var ztest2 = require( 'path/to/vendor/umd/stats-base-ndarray-ztest2/index.js' )
-```
-
-To include the bundle in a webpage,
-
-```html
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/stats-base-ndarray-ztest2@umd/browser.js"></script>
-```
-
-If no recognized module system is present, access bundle contents via the global scope:
-
-```html
-<script type="text/javascript">
-(function () {
-    window.ztest2;
-})();
-</script>
+var ztest2 = require( '@stdlib/stats-base-ndarray-ztest2' );
 ```
 
 #### ztest2( arrays )
@@ -91,24 +85,19 @@ Computes a two-sample Z-test for two one-dimensional ndarrays.
 var Float64Results = require( '@stdlib/stats-base-ztest-two-sample-results-float64' );
 var resolveEnum = require( '@stdlib/stats-base-ztest-alternative-resolve-enum' );
 var structFactory = require( '@stdlib/array-struct-factory' );
-var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
+var Int8Tensor0D = require( '@stdlib/ndarray-tensor0d-int8' );
 var vector = require( '@stdlib/ndarray-vector-ctor' );
 var ndarray = require( '@stdlib/ndarray-ctor' );
-
-var opts = {
-    'dtype': 'generic'
-};
 
 var x = vector( [ 4.0, 4.0, 6.0, 6.0, 5.0 ], 'generic' );
 var y = vector( [ 3.0, 3.0, 5.0, 7.0, 7.0 ], 'generic' );
 
-var alt = scalar2ndarray( resolveEnum( 'two-sided' ), {
-    'dtype': 'int8'
-});
-var alpha = scalar2ndarray( 0.05, opts );
-var diff = scalar2ndarray( 0.0, opts );
-var sigmax = scalar2ndarray( 1.0, opts );
-var sigmay = scalar2ndarray( 2.0, opts );
+var alt = new Int8Tensor0D( resolveEnum( 'two-sided' ) );
+var alpha = new GenericTensor0D( 0.05 );
+var diff = new GenericTensor0D( 0.0 );
+var sigmax = new GenericTensor0D( 1.0 );
+var sigmay = new GenericTensor0D( 2.0 );
 
 var ResultsArray = structFactory( Float64Results );
 var out = new ndarray( Float64Results, new ResultsArray( 1 ), [], [ 0 ], 0, 'row-major' );
@@ -152,20 +141,16 @@ The function has the following parameters:
 
 <!-- eslint no-undef: "error" -->
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<body>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/stats-base-ztest-two-sample-results-float64@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/stats-base-ztest-alternative-resolve-enum@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/array-struct-factory@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/random-normal@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-ctor@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-from-scalar@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-to-array@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/stats-base-ndarray-ztest2@umd/browser.js"></script>
-<script type="text/javascript">
-(function () {
+```javascript
+var Float64Results = require( '@stdlib/stats-base-ztest-two-sample-results-float64' );
+var resolveEnum = require( '@stdlib/stats-base-ztest-alternative-resolve-enum' );
+var structFactory = require( '@stdlib/array-struct-factory' );
+var normal = require( '@stdlib/random-normal' );
+var ndarray = require( '@stdlib/ndarray-ctor' );
+var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
+var Int8Tensor0D = require( '@stdlib/ndarray-tensor0d-int8' );
+var ndarray2array = require( '@stdlib/ndarray-to-array' );
+var ztest2 = require( '@stdlib/stats-base-ndarray-ztest2' );
 
 var opts = {
     'dtype': 'generic'
@@ -179,19 +164,17 @@ var y = normal( [ 100 ], 0.0, 1.0, opts );
 console.log( ndarray2array( y ) );
 
 // Specify the alternative hypothesis:
-var alt = scalar2ndarray( resolveEnum( 'two-sided' ), {
-    'dtype': 'int8'
-});
+var alt = new Int8Tensor0D( resolveEnum( 'two-sided' ) );
 
 // Specify the significance level:
-var alpha = scalar2ndarray( 0.05, opts );
+var alpha = new GenericTensor0D( 0.05 );
 
 // Specify the difference in means under the null hypothesis:
-var diff = scalar2ndarray( 0.0, opts );
+var diff = new GenericTensor0D( 0.0 );
 
 // Specify the known standard deviations:
-var sigmax = scalar2ndarray( 1.0, opts );
-var sigmay = scalar2ndarray( 1.0, opts );
+var sigmax = new GenericTensor0D( 1.0 );
+var sigmay = new GenericTensor0D( 1.0 );
 
 // Create a zero-dimensional results ndarray:
 var ResultsArray = structFactory( Float64Results );
@@ -200,11 +183,6 @@ var out = new ndarray( Float64Results, new ResultsArray( 1 ), [], [ 0 ], 0, 'row
 // Perform a Z-test:
 var v = ztest2( [ x, y, out, alt, alpha, diff, sigmax, sigmay ] );
 console.log( v.get().toString() );
-
-})();
-</script>
-</body>
-</html>
 ```
 
 </section>
@@ -291,7 +269,7 @@ Copyright &copy; 2016-2026. The Stdlib [Authors][stdlib-authors].
 
 [stdlib-license]: https://raw.githubusercontent.com/stdlib-js/stats-base-ndarray-ztest2/main/LICENSE
 
-[@stdlib/stats/base/ztest/two-sample/results/float64]: https://github.com/stdlib-js/stats-base-ztest-two-sample-results-float64/tree/umd
+[@stdlib/stats/base/ztest/two-sample/results/float64]: https://github.com/stdlib-js/stats-base-ztest-two-sample-results-float64
 
 </section>
 
